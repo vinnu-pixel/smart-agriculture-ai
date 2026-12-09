@@ -1,0 +1,6 @@
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#f3f1e6;color:#26331f;font-family:'Hind Guntur',system-ui,sans-serif}
+.pop{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2f6b3a;outline-offset:2px}

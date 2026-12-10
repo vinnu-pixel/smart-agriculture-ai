@@ -1,0 +1,6 @@
+function Card({c,children,cls=''}){return H('div',{className:'bg-white rounded-2xl border border-[#e2dcc6] p-4 '+cls},children)}
+function Tag({t}){return H('span',{className:'text-xs bg-[#efe6c8] text-[#6b5320] rounded-full px-2 py-0.5'},t)}
+function Bar({v,max=100,color='#3f8a3f'}){return H('div',{className:'h-2.5 rounded-full bg-[#e8e4d2] overflow-hidden'},H('div',{style:{width:Math.min(100,v/max*100)+'%',background:color},className:'h-full rounded-full transition-all duration-500'}))}
+function Line({data,color='#2f6b3a'}){const w=300,h=90,mx=Math.max(...data),mn=Math.min(...data);const pts=data.map((d,i)=>[i*(w/(data.length-1)),h-8-(d-mn)/(mx-mn||1)*(h-24)]);
+return H('svg',{viewBox:'0 0 '+w+' '+h,className:'w-full',role:'img','aria-label':'trend chart'},H('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:color,strokeWidth:3,strokeLinejoin:'round'}),...pts.map((p,i)=>H('circle',{key:i,cx:p[0],cy:p[1],r:3.5,fill:color})))}
+function Bars({data,color='#8a6a45'}){const mx=Math.max(...data.map(d=>d[1]));return H('div',{className:'flex items-end gap-2 h-28'},...data.map(d=>H('div',{key:d[0],className:'flex-1 flex flex-col items-center justify-end h-full'},H('div',{style:{height:d[1]/mx*80+'%',background:color},className:'w-full rounded-t-md'}),H('span',{className:'text-[11px] mt-1'},d[0]))))}

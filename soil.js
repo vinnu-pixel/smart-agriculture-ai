@@ -1,0 +1,5 @@
+function Soil({t,moist}){
+const nut=[['Nitrogen',72,'#3f8a3f'],['Phosphorus',48,'#c98b2b'],['Potassium',61,'#8a6a45']];
+return H('div',{className:'space-y-4'},H('div',{className:'grid grid-cols-3 gap-3'},[['Moisture',moist+'%'],['Temp','26°C'],['pH','6.4']].map(x=>H(Card,{key:x[0],cls:'text-center'},H('div',{className:'text-2xl font-bold'},x[1]),H('div',{className:'text-xs'},x[0])))),
+H(Card,{},H('h3',{className:'font-semibold mb-3'},'Nutrient levels'),...nut.map(n=>H('div',{key:n[0],className:'mb-3'},H('div',{className:'flex justify-between text-sm'},n[0],H('b',{},n[1]+'%')),H(Bar,{v:n[1],color:n[2]}))),H('p',{className:'text-xs text-[#6b7a5e]'},'Simulated sensor readings – no physical sensors connected.')),
+H(Card,{},H('h3',{className:'font-semibold mb-2'},'Improvement suggestions'),H('ul',{className:'list-disc pl-5 text-sm space-y-1'},H('li',{},'Phosphorus is low: add single super phosphate based on a soil test.'),H('li',{},'pH is fine for chilli and maize; avoid over-liming.'),H('li',{},'Mulch the surface to reduce evaporation.'),moist<40&&H('li',{},'Moisture is low: irrigate soon.'))))}

@@ -1,0 +1,4 @@
+function Profile({t,toast}){
+const [p,sp]=useState(S('profile',{name:'',village:'',acres:'',crops:''}));
+const fl=(k,l)=>H('label',{key:k,className:'text-sm block'},l,H('input',{value:p[k],onChange:x=>sp({...p,[k]:x.target.value}),className:'mt-1 w-full rounded-lg border border-[#d6cfb5] px-3 py-2'}));
+return H(Card,{},H('div',{className:'flex items-center gap-3 mb-4'},H('div',{className:'w-14 h-14 rounded-full bg-[#4c8c3a] text-white text-2xl flex items-center justify-center'},(p.name||'F')[0]),H('b',{},p.name||'Add your name')),H('div',{className:'grid sm:grid-cols-2 gap-3'},fl('name','Name'),fl('village','Village / district'),fl('acres','Farm size (acres)'),fl('crops','Main crops')),H('button',{onClick:()=>{W('profile',p);toast('Profile saved')},className:'mt-4 w-full bg-[#2f6b3a] text-white rounded-xl py-3 font-semibold'},t('save')))}

@@ -1,0 +1,6 @@
+function Market({t,q}){
+const [s,ss]=useState(''),[cf,scf]=useState('All'),[asc,sa]=useState(false);
+const f=q||s;
+const rows=PRICES.filter(r=>(cf=='All'||r[0]==cf)&&(r[0]+r[1]).toLowerCase().includes(f.toLowerCase())).sort((a,b)=>asc?a[2]-b[2]:b[2]-a[2]);
+return H('div',{className:'space-y-3'},H('div',{className:'flex gap-2'},H('input',{value:s,onChange:x=>ss(x.target.value),placeholder:'Search crop or market',className:'flex-1 min-w-0 rounded-lg border border-[#d6cfb5] px-3 py-2'}),H('select',{value:cf,onChange:x=>scf(x.target.value),className:'rounded-lg border border-[#d6cfb5] px-2 bg-white'},...['All',...CROPS.map(c=>c.n)].map(c=>H('option',{key:c},c)))),
+H(Card,{cls:'overflow-x-auto'},H('table',{className:'w-full text-sm'},H('thead',{},H('tr',{className:'text-left text-[#6b7a5e]'},H('th',{className:'pb-2'},'Crop'),H('th',{},'Market'),H('th',{},H('button',{onClick:()=>sa(!asc)},'₹/quintal '+(asc?'▲':'▼'))),H('th',{},'Date'))),H('tbody',{},...rows.map((r,i)=>H('tr',{key:i,className:'border-t border-[#eee8d4]'},H('td',{className:'py-2 font-medium'},r[0]),H('td',{},r[1]),H('td',{},'₹'+r[2].toLocaleString('en-IN')),H('td',{},r[3]+' 2026'))))),!rows.length&&H('p',{className:'text-sm py-3'},'No prices match. Clear the search or choose All crops.')),H('p',{className:'text-xs text-[#6b7a5e]'},t('demo')))}
